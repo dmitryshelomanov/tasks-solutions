@@ -31,6 +31,9 @@
 - **[Remove Nth Node From End of List](./tasks/easy-top-50/linked-list/Remove%20Nth%20Node%20From%20End%20of%20List.test.js)** — удалить n-й узел с конца списка
 - **[Reverse Linked List](./tasks/easy-top-50/linked-list/Reverse%20Linked%20List.test.js)** — развернуть связанный список
 
+#### Связанные списки
+- **[2. Add Two Numbers](./tasks/2.%20Add%20Two%20Numbers.test.js)** — сложить два числа, представленных связными списками (цифры в обратном порядке)
+
 #### Easy Top 50 — Строки
 - **[2000. Reverse Prefix of Word](./tasks/easy-top-50/strings/2000.%20Reverse%20Prefix%20of%20Word.test.js)** — развернуть префикс слова до заданного символа
 - **[2027. Minimum Moves to Convert String](./tasks/easy-top-50/strings/2027.%20Minimum%20Moves%20to%20Convert%20String.test.js)** — минимальное количество ходов для преобразования строки
