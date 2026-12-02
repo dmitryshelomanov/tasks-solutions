@@ -23,7 +23,7 @@
   - Деструктуризация, spread и rest операторы
   - Модули ES6, import/export и область видимости
 
-- **[Утечки памяти](./memory-leaks.md)** — план ответа на собесе (браузер + Node): GC, DevTools, типичные причины и фиксы
+- **[Утечки памяти и профилирование](./memory-leaks.md)** — план ответа на собесе: GC, DevTools, Clinic.js (doctor/flame/heapprofiler/bubbleprof), CPU/heap-профили Node
 
 - **[package.json](./package-json.md)** — основные поля package.json и их назначение:
   - name, version, description, type

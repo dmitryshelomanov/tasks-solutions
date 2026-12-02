@@ -68,7 +68,7 @@ Cleanup обязателен для:
 - WebSocket / EventSource → `close`
 - Подписок на store → unsubscribe
 
-Иначе — утечки и «setState on unmounted component». Подробнее про диагностику: [Утечки памяти (браузер и Node)](../javascript/memory-leaks.md).
+Иначе — утечки и «setState on unmounted component». Подробнее: [Утечки памяти и профилирование](../javascript/memory-leaks.md).
 
 ```javascript
 useEffect(() => {
@@ -121,4 +121,4 @@ useEffect(() => {
 - [React Hooks](./hooks) — базовые и продвинутые хуки
 - [Keys и списки](./keys-and-lists) — remount сбрасывает state и effects
 - [Context](./context) — когда данные лучше тянуть из контекста, а не из effect
-- [Утечки памяти](../javascript/memory-leaks) — план поиска утечек в браузере и Node
+- [Утечки памяти и профилирование](../javascript/memory-leaks) — утечки и профилирование в браузере и Node

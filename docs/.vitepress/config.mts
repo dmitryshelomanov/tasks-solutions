@@ -98,7 +98,7 @@ export default defineConfig({
               link: "/javascript/interview-questions",
             },
             {
-              text: "Утечки памяти",
+              text: "Утечки памяти и профилирование",
               link: "/javascript/memory-leaks",
             },
             { text: "package.json", link: "/javascript/package-json" },

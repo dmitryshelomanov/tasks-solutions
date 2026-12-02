@@ -1238,13 +1238,13 @@ document.cookie = 'theme=; path=/; max-age=0';      // удалить
 
 ### Ответ
 
-План: симптомы → воспроизводимый цикл → измерение до/после → сравнение snapshots / retention path → причина и фикс.
+План: симптомы → воспроизводимый цикл / нагрузка → измерение до/после → сравнение snapshots / retention path → причина и фикс. Отдельно: CPU vs память vs event loop delay.
 
-- **Браузер — DevTools → Memory:** Heap snapshot (сравнение до/после), Allocation instrumentation/sampling. Ищем detached DOM, listeners без `remove`, таймеры, замыкания, кэши.
-- **Node:** `process.memoryUsage()`, `node --inspect` + те же heap snapshots; типично — `EventEmitter` без `off`, unbounded `Map`/кэши, незакрытые handles (сокеты, таймеры).
+- **Браузер:** Performance (CPU/flame), Memory (heap snapshot Comparison, allocation), Performance Monitor (DOM nodes / listeners). Ищем detached DOM, listeners, таймеры, кэши.
+- **Node:** `autocannon` + **Clinic** (`doctor` → triage, `flame` / `heapprofiler` / `bubbleprof`); `process.memoryUsage()`, `--inspect`, `--cpu-prof` / `--heap-prof`, `v8.writeHeapSnapshot()`. Типично — emitter без `off`, unbounded cache, незакрытые handles.
 - **Профилактика:** cleanup на unmount, bounded cache (TTL/LRU), `WeakMap` где уместно.
 
-Подробный разбор с примерами кода (браузер + Node): [Утечки памяти](./memory-leaks.md).
+Подробный разбор (утечки + профилирование браузер/Node): [Утечки памяти и профилирование](./memory-leaks.md).
 
 ---
 
