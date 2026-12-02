@@ -1238,11 +1238,13 @@ document.cookie = 'theme=; path=/; max-age=0';      // удалить
 
 ### Ответ
 
-- **DevTools → Memory:** снимки heap (Heap snapshot), сравнение до/после действия. Ищем объекты, которые не должны оставаться (отсоединённые DOM, замыкания, подписки).
-- **Performance/Memory:** запись с «Allocation instrumentation» или «Allocation sampling» — смотрим, что создаётся и не освобождается.
-- **Типичные причины утечек:** глобальные переменные и замыкания, держащие большие объекты; не снятые слушатели (addEventListener без removeEventListener); таймеры (setInterval/setTimeout); ссылки на DOM из отключённых компонентов (например, в SPA при смене роута).
+План: симптомы → воспроизводимый цикл → измерение до/после → сравнение snapshots / retention path → причина и фикс.
 
-Рекомендуется: воспроизвести сценарий (например, открыть/закрыть модалку несколько раз), снять snapshot до и после, сравнить и найти растущие по количеству объекты и цепочки удержания.
+- **Браузер — DevTools → Memory:** Heap snapshot (сравнение до/после), Allocation instrumentation/sampling. Ищем detached DOM, listeners без `remove`, таймеры, замыкания, кэши.
+- **Node:** `process.memoryUsage()`, `node --inspect` + те же heap snapshots; типично — `EventEmitter` без `off`, unbounded `Map`/кэши, незакрытые handles (сокеты, таймеры).
+- **Профилактика:** cleanup на unmount, bounded cache (TTL/LRU), `WeakMap` где уместно.
+
+Подробный разбор с примерами кода (браузер + Node): [Утечки памяти](./memory-leaks.md).
 
 ---
 

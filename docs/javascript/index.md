@@ -23,6 +23,8 @@
   - Деструктуризация, spread и rest операторы
   - Модули ES6, import/export и область видимости
 
+- **[Утечки памяти](./memory-leaks.md)** — план ответа на собесе (браузер + Node): GC, DevTools, типичные причины и фиксы
+
 - **[package.json](./package-json.md)** — основные поля package.json и их назначение:
   - name, version, description, type
   - main, module, types, exports
